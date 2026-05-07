@@ -3,6 +3,325 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בית ספר לגדולים | ביטחון וקדמה בעולם הדיגיטלי</title>
+    <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;800&family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --כחול-עמוק: #1a3c5a;
+            --טורקיז: #00a8a8;
+            --כתום-חם: #ff8c00;
+            --רקע-בהיר: #f8fafc;
+            --לבן: #ffffff;
+            --טקסט-כהה: #2d3436;
+            --צל: 0 10px 30px rgba(0,0,0,0.08);
+            --מעבר-צבע: linear-gradient(135deg, #1a3c5a 0%, #00a8a8 100%);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Assistant', sans-serif;
+            background-color: var(--רקע-בהיר);
+            color: var(--טקסט-כהה);
+            line-height: 1.7;
+            font-size: 20px;
+        }
+
+        /* תפריט עליון יוקרתי */
+        header {
+            background: rgba(255, 255, 255, 0.98);
+            padding: 15px 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 15px rgba(0,0,0,0.05);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 5%;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 800;
+            color: var(--כחול-עמוק);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--כחול-עמוק);
+            font-weight: 600;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--טורקיז); }
+
+        /* אזור פתיחה עוצמתי */
+        .hero {
+            padding: 180px 5% 100px;
+            background: var(--מעבר-צבע);
+            color: var(--לבן);
+            text-align: center;
+            position: relative;
+            clip-path: ellipse(150% 100% at 50% 0%);
+        }
+
+        .hero h1 {
+            font-family: 'Heebo', sans-serif;
+            font-size: clamp(40px, 6vw, 75px);
+            font-weight: 900;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero p {
+            font-size: clamp(22px, 3vw, 32px);
+            max-width: 850px;
+            margin: 0 auto 40px;
+            opacity: 0.95;
+        }
+
+        .btn-group { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 18px 45px;
+            border-radius: 50px;
+            font-size: 22px;
+            font-weight: 700;
+            text-decoration: none;
+            transition: all 0.3s;
+            cursor: pointer;
+            border: none;
+        }
+        .btn-primary { background: var(--כתום-חם); color: white; box-shadow: 0 5px 20px rgba(255, 140, 0, 0.4); }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(255, 140, 0, 0.5); }
+        .btn-secondary { background: white; color: var(--כחול-עמוק); }
+
+        /* יתרונות וביטחון (הגיבוי) */
+        .section { padding: 100px 5%; max-width: 1200px; margin: 0 auto; }
+        .section-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 800;
+            color: var(--כחול-עמוק);
+            margin-bottom: 60px;
+            position: relative;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 80px; height: 5px; background: var(--כתום-חם); margin: 15px auto; border-radius: 10px;
+        }
+
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px; }
+        
+        .card {
+            background: var(--לבן);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: var(--צל);
+            text-align: center;
+            transition: 0.3s;
+            border: 1px solid rgba(0,0,0,0.03);
+        }
+        .card:hover { transform: translateY(-10px); border-color: var(--טורקיז); }
+        .card-icon { font-size: 55px; margin-bottom: 20px; display: block; }
+        .card h3 { color: var(--כחול-עמוק); font-size: 26px; margin-bottom: 15px; }
+
+        /* אזור רכזות ייעודי */
+        .coordinators {
+            background: #eef7f7;
+            border-radius: 40px;
+            padding: 60px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+            margin: 50px 0;
+            border: 2px dashed var(--טורקיז);
+        }
+        .coordinators-text { flex: 2; }
+        .coordinators-text h2 { color: var(--כחול-עמוק); margin-bottom: 20px; font-size: 36px; }
+        .coordinators-img { flex: 1; font-size: 100px; text-align: center; }
+
+        /* קורסים - צבעוניות וברורה */
+        .course-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px; }
+        .course-item {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            border-right: 8px solid var(--טורקיז);
+            box-shadow: var(--צל);
+        }
+        .course-item h4 { color: var(--כחול-עמוק); font-size: 24px; margin-bottom: 10px; }
+
+        /* טופס צור קשר */
+        .contact-section { background: var(--כחול-עמוק); color: white; border-radius: 40px; padding: 60px; margin-bottom: 50px; }
+        .contact-flex { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; }
+        .contact-info h2 { font-size: 40px; margin-bottom: 20px; color: var(--כתום-חם); }
+        .contact-form { display: flex; flex-direction: column; gap: 20px; }
+        .contact-form input, .contact-form textarea {
+            padding: 18px; border-radius: 12px; border: none; font-size: 18px; width: 100%;
+        }
+        .contact-form button {
+            background: var(--כתום-חם); color: white; padding: 20px; font-size: 22px; font-weight: 800; border: none; border-radius: 12px; cursor: pointer; transition: 0.3s;
+        }
+        .contact-form button:hover { background: #e67e00; }
+
+        /* כפתור ניהול צף */
+        .admin-btn {
+            position: fixed; bottom: 20px; left: 20px; background: #333; color: white; padding: 10px 20px; border-radius: 8px; cursor: pointer; z-index: 2000; font-size: 14px; opacity: 0.7;
+        }
+
+        /* וואטסאפ צף */
+        .whatsapp-float {
+            position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 70px; height: 70px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 35px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); z-index: 1000; text-decoration: none;
+        }
+
+        @media (max-width: 900px) {
+            .contact-flex, .coordinators { grid-template-columns: 1fr; flex-direction: column; text-align: center; }
+            .nav-links { display: none; }
+            .hero h1 { font-size: 45px; }
+        }
+
+        [contenteditable="true"] { outline: 2px dashed var(--כתום-חם); padding: 2px; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <nav>
+            <a href="#" class="logo">בית ספר לגדולים</a>
+            <ul class="nav-links">
+                <li><a href="#יתרונות">למה אצלנו</a></li>
+                <li><a href="#קורסים">הקורסים</a></li>
+                <li><a href="#רכזות">לרכזות</a></li>
+                <li><a href="#צור-קשר">צור קשר</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1 contenteditable="false">גם אתם יכולים להרגיש בטוחים בעולם הדיגיטלי</h1>
+        <p contenteditable="false">לימודי מחשבים וסמארטפון בכיתות קטנות, באווירה חמה ובקצב האישי שלך.</p>
+        <div class="btn-group">
+            <a href="https://wa.me/972522991221" class="btn btn-primary">דברו איתנו בוואטסאפ</a>
+            <a href="tel:0522991221" class="btn btn-secondary">התקשרו עכשיו</a>
+        </div>
+    </section>
+
+    <section class="section" id="יתרונות">
+        <h2 class="section-title">הביטחון שלכם - המקצועיות שלנו</h2>
+        <div class="grid">
+            <div class="card">
+                <span class="card-icon">🤝</span>
+                <h3 contenteditable="false">סבלנות היא שם המשחק</h3>
+                <p contenteditable="false">אנחנו מבינים שלכל אחד קצב משלו. המדריכים שלנו מיומנים בהסברים פשוטים וברורים ללא מילים מסובכות.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">👥</span>
+                <h3 contenteditable="false">כיתות קטנות ויחס אישי</h3>
+                <p contenteditable="false">לא נעלמים בתוך המון. כל תלמיד מקבל ליווי צמוד שמוודא הצלחה בכל שלב בלמידה.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🛡️</span>
+                <h3 contenteditable="false">הגנה וליווי מלא</h3>
+                <p contenteditable="false">אנחנו הגיבוי שלכם. נלמד אתכם איך לגלוש בביטחון ולזהות סכנות ברשת כדי שתהיו תמיד מוגנים.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="רכזות" style="padding-top: 0;">
+        <div class="coordinators">
+            <div class="coordinators-text">
+                <h2 contenteditable="false">מידע לרכזות גיל שלישי ודיור מוגן</h2>
+                <p contenteditable="false">אנו מתמחים בהקמת קבוצות לימוד בתוך מתנ"סים ומרכזים קהילתיים. אנו מביאים איתנו ניסיון עשיר, סילבוס מותאם וגישה שמחברת את התושבים לטכנולוגיה בחיוך ובהנאה.</p>
+                <br>
+                <a href="#צור-קשר" style="color: var(--טורקיז); font-weight: bold;">לחצו כאן לתיאום פגישת היכרות</a>
+            </div>
+            <div class="coordinators-img">🏫</div>
+        </div>
+    </section>
+
+    <section class="section" id="קורסים">
+        <h2 class="section-title">הכוחות הדיגיטליים שתקבלו</h2>
+        <div class="course-grid">
+            <div class="course-item">
+                <h4 contenteditable="false">יסודות המחשב</h4>
+                <p contenteditable="false">מבנה המחשב, שימוש בעכבר ושליטה מלאה בקבצים ותיקיות.</p>
+            </div>
+            <div class="course-item" style="border-color: var(--כתום-חם);">
+                <h4 contenteditable="false">עולם הסמארטפון</h4>
+                <p contenteditable="false">צילום, אפליקציות, הגדרות וניצול כל הטוב שיש לטלפון להציע.</p>
+            </div>
+            <div class="course-item">
+                <h4 contenteditable="false">וואטסאפ ורשתות</h4>
+                <p contenteditable="false">שומרים על קשר עם הנכדים, שולחים תמונות ומשתתפים בקבוצות.</p>
+            </div>
+            <div class="course-item" style="border-color: var(--כתום-חם);">
+                <h4 contenteditable="false">בינה מלאכותית</h4>
+                <p contenteditable="false">הכרת הכלים החדשים והמרגשים שמשנים את העולם בדרך פשוטה.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="צור-קשר">
+        <div class="contact-section">
+            <div class="contact-flex">
+                <div class="contact-info">
+                    <h2 contenteditable="false">בואו נצא לדרך!</h2>
+                    <p contenteditable="false">השאירו פרטים ויוסי יחזור אליכם באופן אישי להסבר על הקורסים הקרובים.</p>
+                    <br>
+                    <p><strong>מנהל:</strong> יוסי גריאני</p>
+                    <p><strong>טלפון:</strong> 052-299-1221</p>
+                    <p><strong>אימייל:</strong> garianiy@gmail.com</p>
+                </div>
+                <form class="contact-form">
+                    <input type="text" placeholder="השם המלא שלכם">
+                    <input type="tel" placeholder="מספר טלפון לחזרה">
+                    <textarea rows="4" placeholder="איך נוכל לעזור לכם?"></textarea>
+                    <button type="button">שלחו לי פרטים</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 40px; color: #666;">
+        <p>© כל הזכויות שמורות לבית ספר לגדולים | יוסי גריאני 2024</p>
+    </footer>
+
+    <div class="admin-btn" onclick="toggleEdit()">מצב עריכה: כבוי</div>
+
+    <a href="https://wa.me/972522991221" class="whatsapp-float" target="_blank">
+        <svg style="width:40px;height:40px" viewBox="0 0 24 24">
+            <path fill="currentColor" d="M12.04,2C6.5,2,2,6.5,2,12.04C2,13.78,2.45,15.41,3.24,16.84L2,21.5L6.82,20.29C8.2,21.05,9.78,21.5,11.44,21.5C16.98,21.5,21.48,17,21.48,11.46C21.48,6,17,2,12.04,2M11.44,19.82C10.03,19.82,8.68,19.44,7.5,18.73L7.22,18.56L4.35,19.28L5.08,16.47L4.89,16.16C4.12,14.93,3.71,13.5,3.71,12.04C3.71,7.44,7.18,3.71,11.44,3.71C15.71,3.71,19.18,7.18,19.18,11.44C19.18,15.71,15.71,19.44,11.44,19.82Z" />
+        </svg>
+    </a>
+
+    <script>
+        function toggleEdit() {
+            const btn = document.querySelector('.admin-btn');
+            const editable = document.querySelectorAll('[contenteditable]');
+            const isEditing = editable[0].contentEditable === 'true';
+            
+            editable.forEach(el => el.contentEditable = !isEditing);
+            btn.innerText = isEditing ? 'מצב עריכה: כבוי' : 'מצב עריכה: פעיל (לחצו על טקסט)';
+            btn.style.background = isEditing ? '#333' : '#ff8c00';
+            btn.style.opacity = '1';
+        }
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>בית ספר לגדולים | ביטחון בעולם הדיגיטלי</title>
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <style>
