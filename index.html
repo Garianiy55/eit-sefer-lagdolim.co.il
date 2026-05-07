@@ -3,6 +3,479 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בית ספר לגדולים | אקדמיית גיבורי-העל הדיגיטליים</title>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* צבעי גיבורי על קלאסיים - קונטרסט גבוה לקריאות */
+            --hero-blue: #0A2342;
+            --hero-red: #D92525;
+            --hero-gold: #FFC107;
+            --hero-light-blue: #2A5280;
+            --comic-bg: #F8F9FA;
+            --white: #ffffff;
+            --text-dark: #1A1A1A;
+            --whatsapp: #25d366;
+            
+            /* סגנון קומיקס - צלליות קשות במקום רכות */
+            --comic-shadow: 6px 6px 0px var(--hero-blue);
+            --comic-border: 3px solid var(--hero-blue);
+            --radius: 12px;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Heebo', sans-serif;
+            background: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
+            font-size: 18px; /* פונט מעט גדול יותר לקריאות */
+            background-image: radial-gradient(var(--comic-bg) 15%, transparent 15%);
+            background-size: 20px 20px;
+        }
+
+        /* ===== NAVBAR ===== */
+        header {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            border-bottom: var(--comic-border);
+            z-index: 1000;
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 12px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--hero-blue);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+        
+        .logo-icon { font-size: 32px; }
+
+        .nav-links { display: flex; list-style: none; gap: 30px; align-items: center; }
+        .nav-links a {
+            text-decoration: none;
+            color: var(--hero-blue);
+            font-weight: 700;
+            font-size: 18px;
+            transition: color 0.2s;
+        }
+        .nav-links a:hover { color: var(--hero-red); }
+
+        .nav-cta {
+            background: var(--hero-red);
+            color: white !important;
+            padding: 8px 24px;
+            border-radius: 50px;
+            border: 2px solid var(--hero-blue);
+            box-shadow: 3px 3px 0px var(--hero-blue);
+            transition: all 0.2s !important;
+        }
+        .nav-cta:hover { transform: translate(-2px, -2px); box-shadow: 5px 5px 0px var(--hero-blue); }
+
+        /* Hamburger */
+        .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+        .hamburger span { width: 30px; height: 4px; background: var(--hero-blue); transition: 0.3s; display: block; border-radius: 2px; }
+
+        /* ===== HERO ===== */
+        .hero {
+            min-height: 90vh;
+            background: linear-gradient(135deg, var(--hero-blue) 0%, #173b63 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 140px 5% 80px;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 5px solid var(--hero-gold);
+        }
+
+        /* Comic Action Lines */
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 10px, transparent 10px, transparent 20px);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            color: white;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: var(--hero-gold);
+            color: var(--hero-blue);
+            border: 2px solid var(--text-dark);
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.5);
+            padding: 8px 24px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 900;
+            margin-bottom: 24px;
+            transform: rotate(-2deg);
+        }
+
+        .hero h1 {
+            font-size: clamp(36px, 6vw, 70px);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            text-shadow: 4px 4px 0px var(--hero-red);
+        }
+        
+        .hero p {
+            font-size: clamp(20px, 3vw, 26px);
+            font-weight: 700;
+            margin-bottom: 40px;
+            max-width: 700px;
+            margin-inline: auto;
+        }
+
+        .btn-group { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        .btn {
+            padding: 16px 40px;
+            border-radius: 8px;
+            font-size: 20px;
+            font-weight: 900;
+            text-decoration: none;
+            transition: all 0.2s;
+            border: var(--comic-border);
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            text-transform: uppercase;
+        }
+        .btn-primary {
+            background: var(--hero-gold);
+            color: var(--hero-blue);
+            box-shadow: var(--comic-shadow);
+        }
+        .btn-primary:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0px var(--hero-blue); }
+        
+        .btn-secondary {
+            background: var(--hero-red);
+            color: white;
+            box-shadow: var(--comic-shadow);
+        }
+        .btn-secondary:hover { transform: translate(-3px, -3px); box-shadow: 9px 9px 0px var(--hero-blue); }
+
+        /* ===== TRUST BAR ===== */
+        .trust-bar { background: var(--hero-gold); padding: 20px 5%; border-bottom: var(--comic-border); }
+        .trust-inner {
+            max-width: 1100px; margin: 0 auto;
+            display: flex; justify-content: center; gap: 40px; flex-wrap: wrap;
+        }
+        .trust-item {
+            display: flex; align-items: center; gap: 10px;
+            font-size: 18px; color: var(--hero-blue); font-weight: 900;
+        }
+
+        /* ===== SECTIONS ===== */
+        .section { padding: 90px 5%; }
+        .section-inner { max-width: 1200px; margin: 0 auto; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-title {
+            font-size: clamp(32px, 4vw, 48px);
+            font-weight: 900;
+            color: var(--hero-blue);
+            display: inline-block;
+            position: relative;
+        }
+        .section-title::after {
+            content: ''; position: absolute; bottom: -10px; left: 0; right: 0;
+            height: 6px; background: var(--hero-red); border-radius: 10px;
+        }
+
+        /* ===== TEAM (LEAGUE OF HEROES) ===== */
+        .bg-comic { background: var(--comic-bg); border-top: var(--comic-border); border-bottom: var(--comic-border); }
+        .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        
+        .team-card {
+            background: white;
+            border: var(--comic-border);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--comic-shadow);
+            transition: transform 0.2s;
+            position: relative;
+        }
+        .team-card:hover { transform: translateY(-5px); }
+        
+        .team-badge {
+            position: absolute; top: 15px; right: -25px;
+            background: var(--hero-red); color: white;
+            font-weight: 900; padding: 5px 30px;
+            transform: rotate(45deg); border: 2px solid var(--hero-blue);
+        }
+
+        .team-emoji {
+            font-size: 80px; text-align: center; padding: 30px 0 10px;
+            background: linear-gradient(135deg, var(--hero-blue), var(--hero-light-blue));
+            border-bottom: var(--comic-border);
+        }
+
+        .team-card-body { padding: 30px 20px; text-align: center; }
+        .team-card-body h3 { font-size: 26px; font-weight: 900; color: var(--hero-blue); }
+        .team-role { color: var(--hero-red); font-weight: 900; font-size: 18px; margin-bottom: 15px; text-transform: uppercase; }
+
+        /* ===== COURSES (SUPERPOWERS) ===== */
+        .courses-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 30px; }
+        .course-card {
+            background: white;
+            border: var(--comic-border);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: 6px 6px 0px var(--hero-red);
+            position: relative;
+        }
+        .course-card:nth-child(even) { box-shadow: 6px 6px 0px var(--hero-gold); }
+        
+        .course-icon {
+            width: 70px; height: 70px;
+            background: var(--hero-gold);
+            border: 3px solid var(--hero-blue);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center;
+            font-size: 35px; margin-bottom: 20px; box-shadow: 3px 3px 0px var(--hero-blue);
+        }
+        
+        .course-card h3 { font-size: 24px; font-weight: 900; margin-bottom: 10px; color: var(--hero-blue); }
+        .course-card p { font-size: 18px; font-weight: 500; }
+
+        /* ===== TESTIMONIALS ===== */
+        .testimonials-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .testimonial-card {
+            background: white;
+            border: var(--comic-border);
+            border-radius: var(--radius);
+            padding: 30px;
+            box-shadow: var(--comic-shadow);
+            position: relative;
+        }
+        .bubble-tail {
+            position: absolute; bottom: -20px; right: 40px;
+            width: 0; height: 0;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-top: 20px solid var(--hero-blue);
+        }
+        .bubble-tail::after {
+            content: ''; position: absolute; top: -23px; left: -14px;
+            width: 0; height: 0;
+            border-left: 14px solid transparent;
+            border-right: 14px solid transparent;
+            border-top: 14px solid white;
+        }
+        
+        .author-info { margin-top: 25px; font-weight: 900; color: var(--hero-blue); display: flex; align-items: center; gap: 10px; }
+        .author-info span { font-size: 24px; }
+
+        /* ===== FAQ & CONTACT ===== */
+        /* ... keeping structural styles similar, updating borders/colors ... */
+        .faq-item {
+            background: white; border: var(--comic-border); border-radius: 8px;
+            margin-bottom: 15px; box-shadow: 4px 4px 0px var(--hero-blue); cursor: pointer;
+        }
+        .faq-q { padding: 20px; font-size: 20px; font-weight: 900; color: var(--hero-blue); display: flex; justify-content: space-between; }
+        .faq-a { padding: 0 20px; max-height: 0; overflow: hidden; font-weight: 500; transition: 0.3s; }
+        .faq-item.open .faq-a { max-height: 200px; padding: 0 20px 20px; }
+
+        .contact-form {
+            background: white; border: var(--comic-border); border-radius: var(--radius);
+            padding: 40px; box-shadow: 8px 8px 0px var(--hero-gold);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%; padding: 15px; border: 3px solid var(--hero-blue); border-radius: 8px;
+            font-size: 18px; font-family: inherit; font-weight: 700; margin-bottom: 20px;
+        }
+        .form-submit {
+            width: 100%; background: var(--whatsapp); color: white; border: 3px solid var(--hero-blue);
+            padding: 18px; font-size: 22px; font-weight: 900; border-radius: 8px; cursor: pointer;
+            box-shadow: 4px 4px 0px var(--hero-blue); transition: 0.2s;
+        }
+        .form-submit:hover { transform: translate(-2px, -2px); box-shadow: 6px 6px 0px var(--hero-blue); }
+
+        footer { background: var(--hero-blue); color: white; text-align: center; padding: 40px 5%; border-top: 5px solid var(--hero-red); }
+        
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .hamburger { display: flex; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <nav>
+        <a href="#" class="logo"><span class="logo-icon">🦸‍♂️</span> בית ספר לגדולים</a>
+        <ul class="nav-links">
+            <li><a href="#צוות">הליגה שלנו</a></li>
+            <li><a href="#קורסים">כוחות על</a></li>
+            <li><a href="#המלצות">סיפורי גבורה</a></li>
+            <li><a href="#צור-קשר" class="nav-cta">קריאה לעזרה!</a></li>
+        </ul>
+        <div class="hamburger"><span></span><span></span><span></span></div>
+    </nav>
+</header>
+
+<section class="hero" id="בית">
+    <div class="hero-content">
+        <div class="hero-badge">⚡ אין גיל לגיבורים!</div>
+        <h1>גלו את <em>כוחות-העל</em> שלכם בעולם הדיגיטלי</h1>
+        <p>מפחדים מהמחשב? הטלפון מסתבך? הצטרפו לאקדמיה שלנו ולמדו לשלוט בטכנולוגיה בקלות, בביטחון ובחיוך.</p>
+        <div class="btn-group">
+            <a href="#קורסים" class="btn btn-primary">בואו נתחיל 🚀</a>
+            <a href="tel:0522991221" class="btn btn-secondary">חייגו עכשיו 📞</a>
+        </div>
+    </div>
+</section>
+
+<div class="trust-bar">
+    <div class="trust-inner">
+        <div class="trust-item">🛡️ הגנה מסכנות ברשת</div>
+        <div class="trust-item">⚡ קצב לימוד מותאם אישית</div>
+        <div class="trust-item">🤝 כיתות קטנות במיוחד</div>
+    </div>
+</div>
+
+<section class="section bg-comic" id="צוות">
+    <div class="section-inner">
+        <div class="section-header">
+            <h2 class="section-title">ליגת הצדק הדיגיטלית שלנו</h2>
+        </div>
+        <div class="team-grid">
+            <div class="team-card">
+                <div class="team-badge">המנהיג</div>
+                <div class="team-emoji">🦸‍♂️</div>
+                <div class="team-card-body">
+                    <h3>יוסי גריאני</h3>
+                    <div class="team-role">קפטן מחשב</div>
+                    <p>עם כוח העל של "סבלנות אין קץ", יוסי יוביל אתכם צעד אחר צעד עד לשליטה מוחלטת.</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-emoji">🦸‍♀️</div>
+                <div class="team-card-body">
+                    <h3>צוות ההדרכה</h3>
+                    <div class="team-role">מגני הכיתה</div>
+                    <p>עוזרי הדרכה צמודים שמוודאים שאף אחד לא נשאר מאחור. תמיד שם כדי להציל את המצב.</p>
+                </div>
+            </div>
+            <div class="team-card">
+                <div class="team-emoji">⚡</div>
+                <div class="team-card-body">
+                    <h3>תמיכה טכנית</h3>
+                    <div class="team-role">הפלאש של הפתרונות</div>
+                    <p>נתקעתם בבית? כוח התמיכה המהירה שלנו זמין עבורכם בוואטסאפ לכל שאלה.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="קורסים">
+    <div class="section-inner">
+        <div class="section-header">
+            <h2 class="section-title">אקדמיית הכוחות: מה לומדים?</h2>
+        </div>
+        <div class="courses-grid">
+            <div class="course-card">
+                <div class="course-icon">🖱️</div>
+                <h3>כוח ההתחלה: מחשב</h3>
+                <p>התגברות על הפחד! נלמד לשלוט בעכבר, לגלוש באינטרנט ולשמור קבצים כמו מקצוענים.</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">📱</div>
+                <h3>שליטה מרחוק: סמארטפון</h3>
+                <p>הטלפון החכם עובד בשבילכם. צילום, אפליקציות וניהול אנשי קשר בלחיצת אצבע.</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">💬</div>
+                <h3>טלפתיה: וואטסאפ</h3>
+                <p>כוח התקשורת! שליחת תמונות לנכדים, שיחות וידאו והשתתפות בקבוצות המשפחה.</p>
+            </div>
+            <div class="course-card">
+                <div class="course-icon">🛡️</div>
+                <h3>מגן הרשת: ביטחון</h3>
+                <p>הגנה מוחלטת מפני נוכלים. איך לזהות קישור מסוכן ולגלוש בראש שקט לחלוטין.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section bg-comic" id="המלצות">
+    <div class="section-inner">
+        <div class="section-header">
+            <h2 class="section-title">סיפורי גבורה מהשטח</h2>
+        </div>
+        <div class="testimonials-grid">
+            <div class="testimonial-card">
+                <p>"לא האמנתי שאוכל ללמוד בגיל 72. היום אני שולחת תמונות לנכדים לבד ומרגישה כמו וונדר-וומן!"</p>
+                <div class="bubble-tail"></div>
+                <div class="author-info"><span>👵</span> רחל כ., בת 72</div>
+            </div>
+            <div class="testimonial-card">
+                <p>"הקורס על ביטחון ברשת פשוט הציל אותי. זיהיתי הונאה ממש בזמן. אני גולש עכשיו בלי פחד."</p>
+                <div class="bubble-tail"></div>
+                <div class="author-info"><span>👴</span> משה א., בן 68</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="צור-קשר">
+    <div class="section-inner" style="max-width: 600px;">
+        <div class="section-header">
+            <h2 class="section-title">הזעיקו אותנו!</h2>
+        </div>
+        <div class="contact-form">
+            <div class="form-group">
+                <input type="text" placeholder="השם שלכם (הזהות הסודית)" id="f-name">
+            </div>
+            <div class="form-group">
+                <input type="tel" placeholder="מספר הטלפון שלכם" id="f-phone">
+            </div>
+            <button class="form-submit" onclick="alert('באתר האמיתי זה יפתח וואטסאפ!')">שלחו קריאה לעזרה 🦸‍♂️</button>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <h2>🦸‍♂️ בית ספר לגדולים</h2>
+    <p>הופכים פחד לכוח דיגיטלי כבר מעל 20 שנה</p>
+</footer>
+
+<script>
+    // פתיחה וסגירה של שאלות נפוצות במידה ויוספו
+    function toggleFaq(el) {
+        el.parentElement.classList.toggle('open');
+    }
+</script>
+</body>
+</html><!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>בית ספר לגדולים | ביטחון בעולם הדיגיטלי</title>
     <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;900&display=swap" rel="stylesheet">
     <style>
